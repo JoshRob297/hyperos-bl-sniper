@@ -1,0 +1,69 @@
+name: Bug report
+description: Report a defect in the sniper, the scheduler or the CLI
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste account cookies, `passToken`, `userId` or service tokens. Redact them before posting.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Expected behaviour vs actual behaviour.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command run
+      placeholder: python cli.py start
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and commit
+      description: Output of `python cli.py --version` or the release tag.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - Windows
+        - macOS
+        - Android (Termux)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.11.9"
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant configuration
+      description: Sanitized `config.json` excerpt and the account state reported by `python cli.py status`.
+      render: json
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Console output with tokens and identifiers removed.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I ran the test suite (`python -m unittest test_suite -v`) and it passes
+        - label: I removed credentials and device identifiers from this report
+          required: true
