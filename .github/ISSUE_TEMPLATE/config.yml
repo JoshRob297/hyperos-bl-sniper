@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Usage and requirements
+    url: https://github.com/JoshRob297/hyperos-bl-sniper#readme
+    about: Read the README first; setup, scheduling and calibration are covered there
+  - name: Private security report
+    url: https://github.com/JoshRob297/hyperos-bl-sniper/security/advisories/new
+    about: Report vulnerabilities privately, never in a public issue
